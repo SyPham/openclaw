@@ -1,6 +1,12 @@
 #!/bin/sh
 set -e
+
 mkdir -p /var/run/sshd
-# Daemon mode (background); gateway stays foreground as PID 1
 /usr/sbin/sshd
-exec openclaw gateway run --force
+
+echo "Starting OpenClaw..."
+
+# 🔥 CHỈ dùng flag này
+exec openclaw gateway run --force --allow-unconfigured
+
+exec npm install -g @google/gemini-cli

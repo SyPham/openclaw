@@ -29,10 +29,15 @@ RUN echo 'root:root@123' | chpasswd
 RUN sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config && \
     sed -i 's/#PasswordAuthentication yes/PasswordAuthentication yes/' /etc/ssh/sshd_config
 
+RUN git clone https://github.com/google-gemini/gemini-cli /opt/gemini-cli \
+    && cd /opt/gemini-cli \
+    && npm install \
+    && npm link
+
 COPY docker-entrypoint.sh /docker-entrypoint.sh
 RUN chmod +x /docker-entrypoint.sh
 
 # Expose 2 ports
-EXPOSE 22 18789
+EXPOSE 8085
 
 ENTRYPOINT ["/docker-entrypoint.sh"]

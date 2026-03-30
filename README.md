@@ -111,3 +111,10 @@ Dùng mount thư mục `./openclaw-data:/root/.openclaw` như hiện tại, khô
 ## Giấy phép
 
 Tuân theo giấy phép của các dự án upstream (OpenClaw, Ollama, Ubuntu, v.v.).
+
+# use gemini model
+`npm install -g @google/gemini-cli`
+`openclaw agents add gemini`
+`openclaw agents set-default gemini`
+`openclaw dashboard`
+`openclaw dashboard`
