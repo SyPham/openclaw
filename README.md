@@ -118,3 +118,15 @@ Tuân theo giấy phép của các dự án upstream (OpenClaw, Ollama, Ubuntu, 
 `openclaw agents set-default gemini`
 `openclaw dashboard`
 `openclaw dashboard`
+
+ # Chỉnh sửa cấu hình (Sử dụng Nano):
+    nano /root/.openclaw/openclaw.json
+    
+    (Sửa loopback thành lan và thêm đoạn controlUi bên dưới)
+        "port": 18789,
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+          "enabled": true,
+          "allowedOrigins": ["http://localhost:18789"]
+    }

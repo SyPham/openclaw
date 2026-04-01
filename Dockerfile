@@ -40,4 +40,7 @@ RUN chmod +x /docker-entrypoint.sh
 # Expose 2 ports
 EXPOSE 8085
 
+RUN sed -i 's/\r$//' /docker-entrypoint.sh && \
+    chmod +x /docker-entrypoint.sh
+    
 ENTRYPOINT ["/docker-entrypoint.sh"]
